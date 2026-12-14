@@ -126,6 +126,10 @@ const Contact: React.FC = () => {
           <div className="space-y-8">
             <div className="bg-slate-50 p-8 rounded-2xl border border-gray-100">
               <h3 className="text-xl font-bold text-slate-900 mb-6">Australia Offices</h3>
+              <a href="tel:1300669688" className="flex items-center mb-8 text-lg font-semibold text-slate-900 hover:text-blue-600">
+                <Phone className="text-blue-600 mr-4" />
+                <span>1300 66 96 88</span>
+              </a>
 
               <div className="space-y-8">
                 <div>

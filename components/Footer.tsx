@@ -183,6 +183,9 @@ const Footer: React.FC = () => {
           <div>
             <h3 className="text-lg font-semibold text-yellow-400 mb-4">Australia Offices</h3>
             <div className="space-y-5 text-sm">
+              <a href="tel:1300669688" className="flex items-center gap-2 font-semibold text-white hover:text-yellow-400">
+                <Phone size={14} /> <span>1300 66 96 88</span>
+              </a>
               <div>
                 <p className="font-semibold text-white">Brisbane Office</p>
                 <div className="mt-1 space-y-1 text-gray-300">
