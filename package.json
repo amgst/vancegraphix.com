@@ -6,10 +6,11 @@
   "scripts": {
     "generate:portfolio-manifest": "node scripts/generate-portfolio-manifest.js",
     "dev": "npm run generate:portfolio-manifest && vite",
-    "build": "npm run generate:portfolio-manifest && vite build && npm run build:sitemap",
+    "build": "npm run generate:portfolio-manifest && npm run build:sitemap && vite build && npm run build:route-html",
     "build:sitemap": "node scripts/generate-sitemap.js",
     "build:print-shop": "node scripts/build-print-shop.mjs",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "build:route-html": "node scripts/generate-route-html.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.24.1",

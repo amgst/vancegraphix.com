@@ -257,15 +257,15 @@ const PrintPortfolio: React.FC = () => {
             <Helmet>
                 <title>{pageTitle}</title>
                 <meta name="description" content={metaDescription} />
-                <link rel="canonical" href={`https://vancegraphix.com.au${canonicalPath}`} />
+                <link rel="canonical" href={`https://www.vancegraphix.com${canonicalPath}`} />
             </Helmet>
 
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="text-center mb-12">
                     <h1 className="text-4xl md:text-5xl font-bold text-slate-900 mb-4">Print Portfolio</h1>
                     <p className="text-gray-500 max-w-2xl mx-auto">
-                        Browse our print work by category. Select a category on the left to explore full galleries
-                        pulled directly from our local portfolio library.
+                        Browse our print work by category. Pick a category to see the full gallery of
+                        flyers, signage, packaging and more that we have designed and printed for clients.
                     </p>
                 </div>
 
@@ -342,7 +342,7 @@ const PrintPortfolio: React.FC = () => {
                                             className="group relative aspect-[3/2] rounded-2xl overflow-hidden bg-gray-50 shadow-sm hover:shadow-md transition-all w-full"
                                             onClick={() => openLightbox(0)}
                                         >
-                                            <img
+                                            <img loading="lazy" decoding="async"
                                                 src={coverImage.src}
                                                 alt={`${activeCategory.title} cover`}
                                                 className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -436,7 +436,7 @@ const PrintPortfolio: React.FC = () => {
                                                     className="group relative aspect-[3/4] md:aspect-[4/5] rounded-xl overflow-hidden bg-gray-50 shadow-sm hover:shadow-md transition-all"
                                                     onClick={() => openLightbox(indexOfFirst + index)}
                                                 >
-                                                    <img
+                                                    <img loading="lazy" decoding="async"
                                                         src={image.src}
                                                         alt={`${activeCategory.title} sample ${indexOfFirst + index + 1}`}
                                                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

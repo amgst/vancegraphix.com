@@ -139,7 +139,7 @@ const PrintShop: React.FC = () => {
               publicImage('/Portfolio/Label Design/Paradise Round Sticker.jpg'),
             ].map((src) => (
               <div key={src} className="w-28 lg:w-36 aspect-[3/4] rounded-xl overflow-hidden bg-slate-800">
-                <img src={src} alt="" className="w-full h-full object-cover" />
+                <img loading="lazy" decoding="async" src={src} alt="" className="w-full h-full object-cover" />
               </div>
             ))}
           </div>

@@ -319,7 +319,7 @@ const WebsitesForSale: React.FC = () => {
                                 <div key={template.id} className="group bg-slate-50 rounded-2xl overflow-hidden border border-gray-100 hover:shadow-xl transition-all duration-300">
                                     <div className="relative h-80 overflow-hidden bg-gray-200">
                                         {template.image ? (
-                                            <img
+                                            <img loading="lazy" decoding="async"
                                                 src={getReadySiteImageUrl(template.image)}
                                                 alt={template.title}
                                                 className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"

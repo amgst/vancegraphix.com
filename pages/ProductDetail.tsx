@@ -6,6 +6,7 @@ import { Product } from '../data/productsData';
 import { getProductById } from '../lib/productsService';
 import { submitOrder } from '../lib/ordersService';
 import { getProductImageUrl, PRODUCT_IMAGE_PLACEHOLDER } from '../lib/productImage';
+import { SITE_URL } from '../lib/siteConfig';
 
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -116,7 +117,7 @@ const ProductDetail: React.FC = () => {
       <Helmet>
         <title>{pageTitle}</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href={`https://vancegraphix.com.au/store/${product.id}`} />
+        <link rel="canonical" href={`${SITE_URL}/store/${product.id}`} />
       </Helmet>
 
       <div className="bg-slate-50 border-b border-gray-100">

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Helmet } from 'react-helmet-async';
+import { SITE_URL } from '../lib/siteConfig';
 
 interface SEOProps {
     title: string;
@@ -29,7 +30,7 @@ const SEO: React.FC<SEOProps> = ({
     structuredData
 }) => {
     const fullTitle = title.includes('Vance Graphix & Print') ? title : `${title} | Vance Graphix & Print (VGP)`;
-    const siteUrl = 'https://vancegraphix.com.au';
+    const siteUrl = SITE_URL;
     const fullCanonical = canonical ? `${siteUrl}${canonical}` : siteUrl;
     const fullImage = image.startsWith('http') ? image : `${siteUrl}${image}`;
 

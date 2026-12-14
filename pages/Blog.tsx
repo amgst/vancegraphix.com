@@ -27,7 +27,7 @@ const Blog: React.FC = () => {
         '@type': 'Blog',
         name: 'Vance Graphix & Print (VGP) Blog',
         description: 'Insights, trends, and tips from the world of web design and development',
-        url: 'https://vancegraphix.com.au/blog',
+        url: 'https://www.vancegraphix.com/blog',
         publisher: {
             '@type': 'Organization',
             name: 'Vance Graphix & Print (VGP)'
@@ -66,7 +66,7 @@ const Blog: React.FC = () => {
                             >
                                 {post.image && (
                                     <div className="h-48 overflow-hidden">
-                                        <img
+                                        <img loading="lazy" decoding="async"
                                             src={post.image}
                                             alt={post.title}
                                             className="w-full h-full object-cover transform hover:scale-105 transition-transform duration-500"

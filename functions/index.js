@@ -80,7 +80,7 @@ Timeline: ${data.timeline}
 Additional Info:
 ${data.additionalInfo}
 
-View details: https://www.vancegraphix.com.au/admin/inquiries
+View details: https://www.vancegraphix.com/admin/inquiries
             `;
             await sendEmail({
                 to: adminEmail,
@@ -110,7 +110,7 @@ Service: ${data.service}
 Message:
 ${data.message}
 
-View details: https://www.vancegraphix.com.au/admin/dashboard
+View details: https://www.vancegraphix.com/admin/dashboard
             `;
             await sendEmail({
                 to: adminEmail,

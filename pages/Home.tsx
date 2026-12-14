@@ -155,11 +155,11 @@ const Home: React.FC = () => {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: 'Vance Graphix & Print (VGP)',
-    url: 'https://vancegraphix.com.au',
+    url: 'https://www.vancegraphix.com',
     description: 'Printing, signage, graphic design, web development, e-commerce, and email marketing in Australia',
     potentialAction: {
       '@type': 'SearchAction',
-      target: 'https://vancegraphix.com.au/search?q={search_term_string}',
+      target: 'https://www.vancegraphix.com/search?q={search_term_string}',
       'query-input': 'required name=search_term_string'
     }
   };
@@ -282,7 +282,9 @@ const Home: React.FC = () => {
               </span>
               
               <h1 className="text-6xl md:text-7xl lg:text-8xl font-black text-white tracking-tight leading-tight lg:leading-[112px] pb-10 lg:pb-0">
-                <div className="relative h-[1.2em] flex items-center justify-center overflow-visible px-6">
+                {/* One clear heading for search engines and screen readers; the animation below is visual only */}
+                <span className="sr-only">Print, Signage, Graphic Design and Websites That Get Seen</span>
+                <div aria-hidden="true" className="relative h-[1.2em] flex items-center justify-center overflow-visible px-6">
                   {/* Hidden placeholder to maintain spacing */}
                   <span className="opacity-0 pointer-events-none select-none px-4">
                     {animatedTexts.reduce((a, b) => a.length > b.length ? a : b)}
@@ -303,7 +305,7 @@ const Home: React.FC = () => {
                     </div>
                   ))}
                 </div>
-                <div className="relative inline-block">
+                <div aria-hidden="true" className="relative inline-block">
                   <span className="relative z-10">That Gets Seen</span>
                   <div className="absolute -bottom-2 left-0 w-full h-3 bg-blue-500/30 -rotate-1 rounded-full -z-10 blur-[2px]"></div>
                 </div>
@@ -407,7 +409,7 @@ const Home: React.FC = () => {
               </div>
             </div>
             <div className="flex-1 w-full relative">
-              <img
+              <img loading="lazy" decoding="async"
                 src={resolveImageUrl('brand.jpg')}
                 alt="Large format printing and signage at Vance Graphix & Print"
                 className="relative z-10 rounded-2xl shadow-2xl border border-slate-700 transform rotate-1 hover:rotate-0 transition-all duration-500 w-full h-auto"
@@ -445,8 +447,8 @@ const Home: React.FC = () => {
 
             <div className="relative">
               <div className="grid grid-cols-2 gap-4">
-                <img src={resolveImageUrl('coding-development.jpg')} alt="Coding and Development" className="rounded-2xl shadow-lg w-full h-64 object-cover transform translate-y-8" />
-                <img src={resolveImageUrl('team-collaboration.jpg')} alt="Team Collaboration" className="rounded-2xl shadow-lg w-full h-64 object-cover" />
+                <img loading="lazy" decoding="async" src={resolveImageUrl('coding-development.jpg')} alt="Coding and Development" className="rounded-2xl shadow-lg w-full h-64 object-cover transform translate-y-8" />
+                <img loading="lazy" decoding="async" src={resolveImageUrl('team-collaboration.jpg')} alt="Team Collaboration" className="rounded-2xl shadow-lg w-full h-64 object-cover" />
               </div>
             </div>
           </div>
@@ -489,7 +491,7 @@ const Home: React.FC = () => {
                 >
                   <div className="relative aspect-[16/10] bg-gray-100 overflow-hidden">
                     {item.imageUrl && (
-                      <img
+                      <img loading="lazy" decoding="async"
                         src={getWebPortfolioImageUrl(item.imageUrl)}
                         alt={item.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
@@ -574,7 +576,7 @@ const Home: React.FC = () => {
                   >
                     <div className="relative aspect-[4/3] bg-gray-100 overflow-hidden">
                       {coverImage && (
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={coverImage}
                           alt={cat.title}
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"

@@ -88,7 +88,7 @@ const Store: React.FC = () => {
               >
                 {product.image && (
                   <div className="aspect-[4/3] bg-slate-50 overflow-hidden">
-                    <img
+                    <img loading="lazy" decoding="async"
                       src={getProductImageUrl(product.image)}
                       alt={product.name}
                       className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-500"
