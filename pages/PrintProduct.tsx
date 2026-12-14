@@ -124,7 +124,7 @@ const PrintProduct: React.FC = () => {
   if (!group || !product || !content || !catContent) return <Navigate to="/print-shop" replace />;
 
   const images = content.images!.map(imageSrc);
-  const absolute = (src: string) => (/^https?:/i.test(src) ? src : `https://vancegraphix.com.au${src}`);
+  const absolute = (src: string) => (/^https?:/i.test(src) ? src : `https://www.vancegraphix.com${src}`);
   const limits = sizeLimits(product);
 
   const chooseProduct = (id: string) => {

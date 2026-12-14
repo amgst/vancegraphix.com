@@ -12,7 +12,7 @@ const About: React.FC = () => {
       '@type': 'Organization',
       name: 'Vance Graphix & Print (VGP)',
       description: 'Graphics design, printing, web development and digital marketing services for businesses across Australia.',
-      url: 'https://vancegraphix.com.au'
+      url: 'https://www.vancegraphix.com'
     }
   };
 

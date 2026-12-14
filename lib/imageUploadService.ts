@@ -1,3 +1,5 @@
+import { auth } from './firebase';
+
 /**
  * Uploads an image file to Vercel Blob storage via a serverless function.
  * @param file - The image file to upload
@@ -21,9 +23,16 @@ export const uploadImage = async (file: File, folder: string = 'products'): Prom
         const cleanFileName = file.name.replace(/[^a-zA-Z0-9.]/g, '-');
         const filename = `${folder}/${Date.now()}-${cleanFileName}`;
 
+        // The upload endpoint only accepts signed-in admin accounts.
+        const idToken = await auth.currentUser?.getIdToken();
+        if (!idToken) {
+            throw new Error('Please sign in to the admin panel to upload images.');
+        }
+
         // Upload to our internal API endpoint which uses @vercel/blob
         const response = await fetch(`/api/upload?filename=${encodeURIComponent(filename)}&contentType=${encodeURIComponent(file.type)}`, {
             method: 'POST',
+            headers: { Authorization: `Bearer ${idToken}` },
             body: file, // Send the file directly as the body (handled as stream by Vercel)
         });
 

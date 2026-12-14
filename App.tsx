@@ -1,54 +1,54 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import { BrowserRouter as Router, Routes, Route, useLocation, Outlet } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import GoogleServices from './components/GoogleServices';
 import Home from './pages/Home';
-import Services from './pages/Services';
-import ServiceDetail from './pages/ServiceDetail';
-import Contact from './pages/Contact';
-import About from './pages/About';
-import Printing from './pages/Printing';
-import ShopifyLanding from './pages/ShopifyLanding';
-import WebDevLanding from './pages/WebDevLanding';
-import GraphicsLanding from './pages/GraphicsLanding';
-import VideoAnimation from './pages/VideoAnimation';
-import AiServices from './pages/AiServices';
-import WordPressLanding from './pages/WordPressLanding';
-import ProjectInquiry from './pages/ProjectInquiry';
-import Pricing from './pages/Pricing';
-import Portfolio from './pages/Portfolio';
-import PrintPortfolio from './pages/PrintPortfolio';
-import WebsitesForSale from './pages/WebsitesForSale';
-import Blog from './pages/Blog';
-import BlogPost from './pages/BlogPost';
-import Tools from './pages/Tools';
-import Careers from './pages/Careers';
-import Store from './pages/Store';
-import ProductDetail from './pages/ProductDetail';
-import PrintShop from './pages/PrintShop';
-import PrintProduct from './pages/PrintProduct';
-import AdminLogin from './pages/admin/Login';
-import AdminDashboard from './pages/admin/Dashboard';
-import AdminWebRegistry from './pages/admin/WebRegistry';
-import AdminTools from './pages/admin/Tools';
-import AdminPortfolio from './pages/admin/Portfolio';
-import AdminPrintPortfolio from './pages/admin/PrintPortfolio';
-import AdminServices from './pages/admin/Services';
-import AdminBlog from './pages/admin/Blog';
-import AdminReadySites from './pages/admin/ReadySites';
-import AdminStore from './pages/admin/Store';
-import AdminStoreWithEtsy from './pages/admin/StoreWithEtsy';
-import AdminOrders from './pages/admin/Orders';
-import AdminPrintShop from './pages/admin/PrintShop';
-import AdminSettings from './pages/admin/Settings';
-import AdminMessages from './pages/admin/Messages';
-import AdminCRM from './pages/admin/CRM';
-import AdminTestimonials from './pages/admin/Testimonials';
-import PrivacyPolicy from './pages/PrivacyPolicy';
-import TermsAndConditions from './pages/TermsAndConditions';
-import Reviews from './pages/Reviews';
+const Services = lazy(() => import('./pages/Services'));
+const ServiceDetail = lazy(() => import('./pages/ServiceDetail'));
+const Contact = lazy(() => import('./pages/Contact'));
+const About = lazy(() => import('./pages/About'));
+const Printing = lazy(() => import('./pages/Printing'));
+const ShopifyLanding = lazy(() => import('./pages/ShopifyLanding'));
+const WebDevLanding = lazy(() => import('./pages/WebDevLanding'));
+const GraphicsLanding = lazy(() => import('./pages/GraphicsLanding'));
+const VideoAnimation = lazy(() => import('./pages/VideoAnimation'));
+const AiServices = lazy(() => import('./pages/AiServices'));
+const WordPressLanding = lazy(() => import('./pages/WordPressLanding'));
+const ProjectInquiry = lazy(() => import('./pages/ProjectInquiry'));
+const Pricing = lazy(() => import('./pages/Pricing'));
+const Portfolio = lazy(() => import('./pages/Portfolio'));
+const PrintPortfolio = lazy(() => import('./pages/PrintPortfolio'));
+const WebsitesForSale = lazy(() => import('./pages/WebsitesForSale'));
+const Blog = lazy(() => import('./pages/Blog'));
+const BlogPost = lazy(() => import('./pages/BlogPost'));
+const Tools = lazy(() => import('./pages/Tools'));
+const Careers = lazy(() => import('./pages/Careers'));
+const Store = lazy(() => import('./pages/Store'));
+const ProductDetail = lazy(() => import('./pages/ProductDetail'));
+const PrintShop = lazy(() => import('./pages/PrintShop'));
+const PrintProduct = lazy(() => import('./pages/PrintProduct'));
+const AdminLogin = lazy(() => import('./pages/admin/Login'));
+const AdminDashboard = lazy(() => import('./pages/admin/Dashboard'));
+const AdminWebRegistry = lazy(() => import('./pages/admin/WebRegistry'));
+const AdminTools = lazy(() => import('./pages/admin/Tools'));
+const AdminPortfolio = lazy(() => import('./pages/admin/Portfolio'));
+const AdminPrintPortfolio = lazy(() => import('./pages/admin/PrintPortfolio'));
+const AdminServices = lazy(() => import('./pages/admin/Services'));
+const AdminBlog = lazy(() => import('./pages/admin/Blog'));
+const AdminReadySites = lazy(() => import('./pages/admin/ReadySites'));
+const AdminStore = lazy(() => import('./pages/admin/Store'));
+const AdminStoreWithEtsy = lazy(() => import('./pages/admin/StoreWithEtsy'));
+const AdminOrders = lazy(() => import('./pages/admin/Orders'));
+const AdminPrintShop = lazy(() => import('./pages/admin/PrintShop'));
+const AdminSettings = lazy(() => import('./pages/admin/Settings'));
+const AdminMessages = lazy(() => import('./pages/admin/Messages'));
+const AdminCRM = lazy(() => import('./pages/admin/CRM'));
+const AdminTestimonials = lazy(() => import('./pages/admin/Testimonials'));
+const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
+const TermsAndConditions = lazy(() => import('./pages/TermsAndConditions'));
+const Reviews = lazy(() => import('./pages/Reviews'));
 import NotFound from './pages/NotFound';
 import { HelmetProvider } from 'react-helmet-async';
 import { NotificationProvider } from './components/admin/NotificationProvider';
@@ -75,6 +75,7 @@ const AppContent: React.FC = () => {
       {!isAdmin && <Navbar />}
       <ContentContainer className="flex-grow">
         <PageWrapper>
+          <Suspense fallback={<div className="min-h-[60vh]" aria-busy="true" />}>
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/services" element={<Services />} />
@@ -141,6 +142,7 @@ const AppContent: React.FC = () => {
             {/* 404 Route */}
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
         </PageWrapper>
       </ContentContainer>
       {!isAdmin && <Footer />}

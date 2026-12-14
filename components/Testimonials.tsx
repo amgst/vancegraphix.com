@@ -72,7 +72,7 @@ const Testimonials: React.FC = () => {
 
                                 <div className="flex items-center gap-3">
                                     {testimonial.image ? (
-                                        <img src={testimonial.image} alt={testimonial.name} className="w-10 h-10 rounded-full object-cover" />
+                                        <img loading="lazy" decoding="async" src={testimonial.image} alt={testimonial.name} className="w-10 h-10 rounded-full object-cover" />
                                     ) : (
                                         <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-sm">
                                             {testimonial.name.charAt(0)}

@@ -120,7 +120,7 @@ const ServiceDetail: React.FC = () => {
       <Helmet>
         <title>{service.title} | Vance Graphix &amp; Print (VGP)</title>
         <meta name="description" content={service.description} />
-        <link rel="canonical" href={`https://vancegraphix.com.au/service/${service.id}`} />
+        <link rel="canonical" href={`https://www.vancegraphix.com/service/${service.id}`} />
       </Helmet>
 
       {/* Breadcrumb */}

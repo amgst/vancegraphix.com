@@ -14,7 +14,7 @@ const Footer: React.FC = () => {
           <div className="space-y-6">
             <div className="text-2xl font-bold tracking-tight flex items-center gap-2 text-white">
               {settings.logoUrl ? (
-                <img src={settings.logoUrl} alt={settings.siteName} className="h-11 w-auto object-contain" />
+                <img loading="lazy" decoding="async" src={settings.logoUrl} alt={settings.siteName} className="h-11 w-auto object-contain" />
               ) : (
                 <>
                   Vance<span className="text-yellow-400">Graphix</span>
@@ -48,32 +48,32 @@ const Footer: React.FC = () => {
             <h3 className="text-lg font-semibold text-yellow-400 mb-4">Print Services</h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="/print-portfolio/flyer-leaflets/" className="flex items-center gap-2 text-gray-200 hover:text-white">
+                <a href="/print-portfolio/flyers-leaflets" className="flex items-center gap-2 text-gray-200 hover:text-white">
                   <ChevronRight size={14} /> Flyer &amp; Leaflets
                 </a>
               </li>
               <li>
-                <a href="/print-portfolio/menu-cafe/" className="flex items-center gap-2 text-gray-200 hover:text-white">
+                <a href="/print-portfolio/menu-cafe" className="flex items-center gap-2 text-gray-200 hover:text-white">
                   <ChevronRight size={14} /> Restaurant Menu
                 </a>
               </li>
               <li>
-                <a href="/print-portfolio/business-cards/" className="flex items-center gap-2 text-gray-200 hover:text-white">
+                <a href="/print-portfolio/business-card" className="flex items-center gap-2 text-gray-200 hover:text-white">
                   <ChevronRight size={14} /> Business Cards
                 </a>
               </li>
               <li>
-                <a href="/print-portfolio/office-stationary/" className="flex items-center gap-2 text-gray-200 hover:text-white">
+                <a href="/print-portfolio/office-stationery" className="flex items-center gap-2 text-gray-200 hover:text-white">
                   <ChevronRight size={14} /> Office Stationery
                 </a>
               </li>
               <li>
-                <a href="/print-portfolio/logo/" className="flex items-center gap-2 text-gray-200 hover:text-white">
+                <a href="/print-portfolio/logo" className="flex items-center gap-2 text-gray-200 hover:text-white">
                   <ChevronRight size={14} /> Logo
                 </a>
               </li>
               <li>
-                <a href="/print-portfolio/signage/" className="flex items-center gap-2 text-gray-200 hover:text-white">
+                <a href="/print-portfolio/signage" className="flex items-center gap-2 text-gray-200 hover:text-white">
                   <ChevronRight size={14} /> Signage
                 </a>
               </li>

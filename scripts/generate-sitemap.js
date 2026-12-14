@@ -2,6 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import { SITE_URL } from './site-url.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -10,7 +11,7 @@ const __dirname = path.dirname(__filename);
 const resolve = (...args) => path.join(__dirname, '..', ...args);
 
 // Configuration
-const BASE_URL = 'https://www.vancegraphix.com.au';
+const BASE_URL = SITE_URL;
 const OUTPUT_FILE = resolve('public', 'sitemap.xml');
 const BLOG_DATA_FILE = resolve('data', 'blog-posts.json');
 const PRINT_CATALOGUE_FILE = resolve('public', 'print-shop', 'catalogue.json');
@@ -19,16 +20,23 @@ const PRINT_CATALOGUE_FILE = resolve('public', 'print-shop', 'catalogue.json');
 const staticRoutes = [
     { url: '/', changefreq: 'weekly', priority: 1.0 },
     { url: '/services', changefreq: 'weekly', priority: 0.9 },
+    { url: '/printing', changefreq: 'weekly', priority: 0.9 },
+    { url: '/print-shop', changefreq: 'weekly', priority: 0.9 },
     { url: '/shopify', changefreq: 'weekly', priority: 0.8 },
     { url: '/web-dev', changefreq: 'weekly', priority: 0.8 },
+    { url: '/wordpress', changefreq: 'monthly', priority: 0.7 },
     { url: '/graphics', changefreq: 'weekly', priority: 0.8 },
+    { url: '/video-animation', changefreq: 'monthly', priority: 0.6 },
+    { url: '/ai-services', changefreq: 'monthly', priority: 0.6 },
     { url: '/pricing', changefreq: 'monthly', priority: 0.8 },
-    { url: '/print-shop', changefreq: 'weekly', priority: 0.9 },
     { url: '/blog', changefreq: 'weekly', priority: 0.8 },
     { url: '/portfolio', changefreq: 'monthly', priority: 0.8 },
+    { url: '/print-portfolio', changefreq: 'monthly', priority: 0.8 },
     { url: '/websites-for-sale', changefreq: 'weekly', priority: 0.8 },
-    { url: '/about', changefreq: 'monthly', priority: 0.7 },
-    { url: '/contact', changefreq: 'monthly', priority: 0.7 },
+    { url: '/store', changefreq: 'weekly', priority: 0.7 },
+    { url: '/reviews', changefreq: 'monthly', priority: 0.7 },
+    { url: '/about-us', changefreq: 'monthly', priority: 0.7 },
+    { url: '/contact-us', changefreq: 'monthly', priority: 0.7 },
     { url: '/inquiry', changefreq: 'monthly', priority: 0.6 },
     { url: '/careers', changefreq: 'monthly', priority: 0.6 },
     { url: '/privacy-policy', changefreq: 'monthly', priority: 0.5 },

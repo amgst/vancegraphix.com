@@ -125,7 +125,7 @@ const Portfolio: React.FC = () => {
       <Helmet>
         <title>Our Portfolio | Vance Graphix &amp; Print (VGP)</title>
         <meta name="description" content="Explore our portfolio of graphic design, web development, and video projects. See how we help brands stand out." />
-        <link rel="canonical" href="https://vancegraphix.com.au/portfolio" />
+        <link rel="canonical" href="https://www.vancegraphix.com/portfolio" />
       </Helmet>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
@@ -257,7 +257,7 @@ const Portfolio: React.FC = () => {
                       </div>
 
                       <div className="relative flex-1 overflow-hidden">
-                        <img
+                        <img loading="lazy" decoding="async"
                           src={getPreferredPortfolioImage(project, indexOfFirstItem + index)}
                           alt={project.title}
                           className="w-full h-full object-cover object-top transform group-hover:scale-105 transition-transform duration-500"

@@ -89,7 +89,7 @@ const ReviewCard: React.FC<{ review: GoogleReview; colorClass: string }> = ({ re
             <Quote className="absolute top-6 right-6 text-blue-50" size={44} />
             <div className="flex items-center gap-3 mb-4">
                 {review.profile_photo_url ? (
-                    <img src={review.profile_photo_url} alt={review.author_name}
+                    <img loading="lazy" decoding="async" src={review.profile_photo_url} alt={review.author_name}
                         className="w-11 h-11 rounded-full object-cover flex-shrink-0 shadow-md"
                         referrerPolicy="no-referrer"
                         onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }} />
@@ -343,7 +343,7 @@ const Reviews: React.FC = () => {
                                     <Quote className="absolute top-6 right-6 text-blue-50" size={44} />
                                     <div className="flex items-center gap-3 mb-4">
                                         {testimonial.image ? (
-                                            <img src={testimonial.image} alt={testimonial.name}
+                                            <img loading="lazy" decoding="async" src={testimonial.image} alt={testimonial.name}
                                                 className="w-11 h-11 rounded-full object-cover flex-shrink-0 shadow-md" />
                                         ) : (
                                             <div className={`w-11 h-11 rounded-full ${AVATAR_COLORS[(idx + 5) % AVATAR_COLORS.length]} flex items-center justify-center text-white text-sm font-bold flex-shrink-0 shadow-md`}>
